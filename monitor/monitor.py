@@ -240,15 +240,9 @@ def model(root, prompt, result, schema, read_only=False):
     budget = RequestBudget(Path(os.environ['RUNNER_TEMP']) / 'monitor-request-budget.json')
     with gateway(budget, os.environ['NYXID_API_KEY'], selected) as (local_base, local_token):
         environment['MONITOR_LOCAL_TOKEN'] = local_token
-        (home / "config.toml").write_text(
-        'approval_policy = "never"\nmodel_provider = "nyxid"\n'
-        + "model = " + json.dumps(selected) + "\n"
-        + 'model_reasoning_effort = "low"\n'
-        + '[features]\nmulti_agent = false\n'
-        + '[model_providers.nyxid]\nname = "nyxid"\nwire_api = "responses"\n'
-        + 'base_url = "' + local_base + '"\nenv_key = "MONITOR_LOCAL_TOKEN"\n'
-        + 'request_max_retries = 0\nstream_max_retries = 0\n'
-        + '[sandbox_workspace_write]\nexclude_slash_tmp = true\nexclude_tmpdir_env_var = true\n')
+        (home / "config.toml").write_text(command([
+            str(Path(__file__).resolve().parent / 'target/release/display-monitor-model-config'),
+            '--model', selected, '--base', local_base], timeout=30))
         for mode in ("read-only", "workspace-write"):
             sandbox_preflight(root, home, mode, environment)
         command(["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox",

@@ -120,6 +120,11 @@ jobs:
           sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
       - name: Install the exercised Codex CLI
         run: npm install --global --ignore-scripts @openai/codex@0.171.0
+      - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
+        with:
+          toolchain: 1.95.0
+      - name: Build fixed native model execution policy
+        run: cargo build --locked --release --manifest-path monitor/Cargo.toml --bin display-monitor-model-config
       - name: Diagnose and repair, without GitHub write credentials
         id: repair
         env:
