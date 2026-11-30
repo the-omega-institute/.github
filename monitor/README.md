@@ -13,7 +13,7 @@ review stages. That acceptance fixture never publishes a PR.
 Healthy wake-ups do not use the model. Model work reserves its attempt in the
 public observation artifact before the repair job starts. That artifact carries
 the prior serialized run's history: at most two sessions per UTC day, and at most
-one session for the same failed-probe fingerprint in seven days, across source
+one session for the same failed-probe fingerprint in 24 hours, across source
 updates. Manual model acceptance shares both limits. Failed/no-fix/timed-out
 attempts still consume their reservation. Re-running a job cannot reuse its
 original reservation. Missing, corrupt or expired history closes model admission
@@ -88,7 +88,8 @@ Patch artifacts expire after two days. A stable probe-set fingerprint deduplicat
 the same incident. Published bytes, actual workflow completion and served-page
 observations remain different evidence; a model PASS is not a deployment receipt.
 
-Run `python3 -m unittest discover -s monitor/tests -v` and
+Run `cargo test --locked --manifest-path monitor/Cargo.toml`,
+`python3 -m unittest discover -s monitor/tests -v` and
 `node --check monitor/browser.cjs` for this component's checks. External commands
 and GitHub mutations are mocked in the unit tests; production probes and hosted
 workflow runs separately establish actual transport/browser behavior.
