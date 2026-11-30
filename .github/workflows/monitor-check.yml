@@ -18,6 +18,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
         with:
           toolchain: 1.95.0
+          components: rustfmt, clippy
       - run: cargo fmt --check --manifest-path monitor/Cargo.toml
       - run: cargo test --locked --manifest-path monitor/Cargo.toml
       - run: cargo clippy --locked --manifest-path monitor/Cargo.toml --all-targets -- -D warnings
