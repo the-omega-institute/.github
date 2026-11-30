@@ -58,6 +58,11 @@ jobs:
         env:
           MONITOR_BROWSER_MODULE: ${{ runner.temp }}/monitor-browser/node_modules/playwright-core
         run: node .monitor-tools/monitor/browser.cjs .github/display-monitor.json "$RUNNER_TEMP/browser.json"
+      - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
+        with:
+          toolchain: 1.95.0
+      - name: Build native observation and incident admission
+        run: cargo build --locked --release --manifest-path .monitor-tools/monitor/Cargo.toml
       - name: Check public data and exact identities
         id: probe
         env:
@@ -65,7 +70,7 @@ jobs:
           MONITOR_VERIFY_MODEL: ${{ inputs.verify_model }}
           MONITOR_MODEL_ENABLED: ${{ inputs.model_enabled }}
         run: |
-          python3 .monitor-tools/monitor/monitor.py probe --config .github/display-monitor.json \
+          .monitor-tools/monitor/target/release/display-monitor --config .github/display-monitor.json \
             --browser-results "$RUNNER_TEMP/browser.json" --output "$RUNNER_TEMP/observation.json"
           cat "$RUNNER_TEMP/observation.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Retain this attempt's public observations and trusted registration

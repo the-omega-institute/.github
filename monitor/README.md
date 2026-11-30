@@ -92,3 +92,24 @@ Run `python3 -m unittest discover -s monitor/tests -v` and
 `node --check monitor/browser.cjs` for this component's checks. External commands
 and GitHub mutations are mocked in the unit tests; production probes and hosted
 workflow runs separately establish actual transport/browser behavior.
+
+## Native observation and incident admission
+
+The scheduled inspect job builds `monitor/Cargo.toml` and executes the native
+`display-monitor` command. Public probes, browser-result completeness, material
+binding, workflow evidence and incident admission run in Rust. Browser rendering
+remains the existing Playwright adapter. All three registered consumers pin the
+shared workflow revision; a shared change affects them only after a pin update.
+
+A failed workflow observation carries its exact run, source revision, failed job
+and failed step into the sandbox. The model sandbox keeps network access denied;
+its prompt no longer relies on fetching that missing identity itself. A spent
+reservation remains spent. A later day may retry the same unresolved incident
+after 24 hours, still at most two sessions per day and never on a rerun attempt.
+The original seven-day suppression cannot strand an unsuccessful diagnosis.
+
+The repair, review and PR submission stages still use the existing Python
+implementation. They are not a completed Rust migration. Their next extraction
+should preserve patch scope, original operation identity and exact check receipts
+as Rust policy with explicit process/network adapters. No Python wrapper is
+introduced by this observation cutover.
