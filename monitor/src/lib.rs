@@ -1,4 +1,5 @@
 //! Native public observation and bounded incident admission. No Python runtime.
+pub mod execution;
 use chrono::{DateTime, Duration, Utc};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};

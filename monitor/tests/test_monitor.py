@@ -146,7 +146,10 @@ class MonitorTests(unittest.TestCase):
     def test_model_environment_does_not_forward_github_credentials(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RUNNER_TEMP": d, "NYXID_API_KEY": "model-test", "NYXID_BASE_URL": "https://api.nyxid.ai/api/v1/proxy/s/chrono-llm", "GH_TOKEN": "never-forward", "MONITOR_GITHUB_KEY": "never-forward"}):
             result = Path(d) / "out.json"
-            def run(args, cwd, timeout, env, input):
+            def run(args, cwd=None, timeout=120, env=None, input=None):
+                if args[0].endswith('/display-monitor-model-config'):
+                    self.assertIn('--base', args)
+                    return 'model = "gpt-6.1-sol"\n'
                 self.assertNotIn("GH_TOKEN", env); self.assertNotIn("MONITOR_GITHUB_KEY", env)
                 self.assertNotIn('NYXID_API_KEY', env)
                 self.assertIn('MONITOR_LOCAL_TOKEN', env)
@@ -160,10 +163,11 @@ class MonitorTests(unittest.TestCase):
     def test_failed_sandbox_preflight_prevents_model_invocation(self):
         with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RUNNER_TEMP": d, "NYXID_API_KEY": "model-test", "NYXID_BASE_URL": "https://api.nyxid.ai/api/v1/proxy/s/chrono-llm"}):
             with patch.object(m, 'sandbox_preflight', side_effect=ValueError('sandbox execution failed')), \
-                 patch.object(m, 'command') as command:
+                 patch.object(m, 'command', return_value='model = "gpt-6.1-sol"\n') as command:
                 with self.assertRaisesRegex(ValueError, 'sandbox execution failed'):
                     m.model(Path(d), 'check', Path(d) / 'out.json', m.REVIEW_SCHEMA, True)
-                command.assert_not_called()
+                self.assertEqual(command.call_count, 1)
+                self.assertTrue(command.call_args.args[0][0].endswith('/display-monitor-model-config'))
 
     def test_new_local_candidate_creates_exact_tree_branch_and_pr(self):
         api = API()

@@ -33,6 +33,15 @@ request/stream retries are disabled. Model invocations remain ephemeral and have
 the existing eight-minute timeout. These are usage bounds, not a dollar cap or a
 statement that the model service is free; pricing remains with the provider.
 
+The native `display-monitor-model-config` binary owns the fixed Codex execution
+configuration. Tool outputs retained in context are limited to 1,024 tokens.
+Its instructions require narrow source reads, use of the preserved observations,
+and an explicit no-fix outcome for transient failures or missing evidence. This
+reduces context growth during source inspection; the existing 128 KiB gateway
+limit still refuses oversized requests. It does not enlarge or replace budgets or
+grant outbound network access. The remaining Python model adapter only writes
+the native configuration and invokes the existing execution stages.
+
 Before every model call, trusted commands prove both read-only and workspace-write
 execution, including rejected writes outside the workspace and rejected outbound
 network access. The repair job installs Ubuntu's distribution `bubblewrap` and
