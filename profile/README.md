@@ -21,6 +21,7 @@ assumptions and exact proof scope, so others can inspect them and take the next 
 
 ## Recent publications
 
+- **2026-11** · [Inferring Entropy Production from Correlation Asymmetry](https://arxiv.org/abs/2611.38858)
 - **2026-11** · [Subadditivity and the failure of strong subadditivity in the Nichols--Wootters family of entropies](https://arxiv.org/abs/2611.15431)
 - **2026-11** · [Meta-Nested Recurrences](https://arxiv.org/abs/2611.15815)
 - **2026-11** · [Counting formulas and refined generating functions for inversion-sequence Classes 152 and 207](https://arxiv.org/abs/2611.21657)
@@ -77,7 +78,7 @@ The result gives a structural implication for the operator norm. An algorithm pr
 
 ## Published research snapshot
 
-**2,364 resolution records** in the current verified release: **1,571 proved** and **793 refuted**. **19 publication records** in the public research catalog.
+**2,364 resolution records** in the current verified release: **1,571 proved** and **793 refuted**. **20 publication records** in the public research catalog.
 
 Each result links its exact statement, assumptions and proof source. Explore the [research library](https://www.trureturing.org/) to find a question to work on.
 
