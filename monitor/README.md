@@ -130,6 +130,16 @@ reservation remains spent. A later day may retry the same unresolved incident
 after 24 hours, still at most two sessions per day and never on a rerun attempt.
 The original seven-day suppression cannot strand an unsuccessful diagnosis.
 
+A failed freshness check also retains the successful receipt's timestamps and
+up to twelve recent runs in the same registered workflow/event/branch scope,
+including queued and cancelled runs. It separately reports the active run's
+current steps and the most recent actual failure's failed steps. In-progress
+jobs are not labelled failed. Job/step omissions and unavailable context remain
+explicit, and supplemental context never changes health or incident identity.
+These are GitHub run/event identities; a checkout step may select another
+revision. Only bounded public metadata is supplied, without job environments or
+raw logs, and no URL from a workflow response is followed.
+
 The repair, review and PR submission stages still use the existing Python
 implementation. They are not a completed Rust migration. Their next extraction
 should preserve patch scope, original operation identity and exact check receipts

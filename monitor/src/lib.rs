@@ -1,6 +1,7 @@
 //! Native public observation and bounded incident admission. No Python runtime.
 pub mod execution;
 pub mod history;
+mod workflow;
 use chrono::{DateTime, Duration, Utc};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -222,39 +223,6 @@ fn check(
     }
     Ok(())
 }
-/// Fixed public workflow identifiers and failed-step metadata are collected
-/// before entering the credential-free model sandbox. No arbitrary URL follows.
-fn workflow_evidence(check: &Value, body: &Value, reader: &mut impl Read) -> Result<Value> {
-    let url = check["url"].as_str().ok_or("probe URL missing")?;
-    let owner = check["owner"].as_str().ok_or("owner missing")?;
-    let prefix = format!("https://api.github.com/repos/{owner}/actions/workflows/");
-    require(
-        url.starts_with(&prefix),
-        "probe is not a registered workflow source",
-    )?;
-    let run = body["workflow_runs"]
-        .as_array()
-        .and_then(|x| x.first())
-        .ok_or("no completed workflow receipt")?;
-    require(
-        run["repository"]["full_name"]
-            .as_str()
-            .map(|s| s == owner)
-            .unwrap_or(true),
-        "foreign workflow receipt",
-    )?;
-    let id = run["id"].as_u64().ok_or("invalid workflow run id")?;
-    let jobs = reader.json(&format!(
-        "https://api.github.com/repos/{owner}/actions/runs/{id}/jobs?per_page=100"
-    ))?;
-    let failed:Vec<Value>=jobs["jobs"].as_array().ok_or("workflow jobs missing")?.iter()
-        .filter(|j|j["conclusion"]!="success" && j["conclusion"]!="skipped")
-        .take(12).map(|j|json!({"id":j["id"],"name":j["name"],"conclusion":j["conclusion"],
-            "failed_steps":j["steps"].as_array().into_iter().flatten().filter(|s|s["conclusion"]=="failure").take(12).map(|s|json!({"name":s["name"],"number":s["number"]})).collect::<Vec<_>>()})).collect();
-    Ok(
-        json!({"run_id":id,"source_commit":run["head_sha"],"conclusion":run["conclusion"],"path":run["path"],"url":format!("https://github.com/{owner}/actions/runs/{id}"),"failed_jobs":failed}),
-    )
-}
 pub fn inspect(
     config: &Value,
     browser: &Value,
@@ -288,7 +256,7 @@ pub fn inspect(
                         .map_err(|_| ())
                         .and_then(|r| serde_json::from_slice::<Value>(&r.bytes).map_err(|_| ()))
                 {
-                    match workflow_evidence(check_config, &body, reader) {
+                    match workflow::evidence(check_config, &body, reader) {
                         Ok(e) => row["evidence"] = e,
                         Err(_) => {
                             row["evidence_error"] = "completed workflow details unavailable".into()
