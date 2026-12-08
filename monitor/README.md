@@ -21,6 +21,18 @@ and leaves public inspection available. A healthy legacy observation can seed
 the initial rollout. Reservation artifacts last fourteen days; patch artifacts
 still expire after two days.
 
+Native admission can recover a chain of failed history reads without clearing a
+live reservation. It checks up to 300 runs, reads each saved observation and
+independently reads that attempt's complete GitHub job inventory. A complete
+ledger is reused unchanged. Otherwise, recovery requires a continuous window
+of at least 24 hours plus five minutes of clock allowance in which every
+observation explicitly denied admission and every repair job was skipped. The
+new ledger retains the artifact identities and observation digests that establish
+that window. Missing, expired, ambiguous or incomplete evidence keeps admission
+closed. A skipped job alone cannot refund a saved reservation. Reruns retain
+their original attempts, and recovery does not waive daily or incident limits.
+Other consumers receive this behavior only when they update their shared pin.
+
 Every Codex HTTP request passes through a trusted local gateway outside its
 writable workspace. Repair, independent review and disposable acceptance share
 one locked request ledger per job: twelve upstream requests, 128 KiB per request,
