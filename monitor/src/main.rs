@@ -1,7 +1,7 @@
 use chrono::Utc;
 use clap::Parser;
 use display_monitor::{CAP, Read, Response, Result, inspect, require, reserve};
-use serde_json::{Value, json};
+use serde_json::Value;
 use std::{
     fs,
     io::{Cursor, Read as IoRead},
@@ -75,79 +75,17 @@ fn observation(artifact: u64) -> Result<Value> {
     require(data.len() <= CAP, "observation exceeds bound")?;
     Ok(serde_json::from_slice(&data)?)
 }
+struct GitHubHistory;
+impl display_monitor::history::HistoryRead for GitHubHistory {
+    fn api(&mut self, path: &str) -> Result<Value> {
+        api(path)
+    }
+    fn observation(&mut self, artifact: u64) -> Result<Value> {
+        observation(artifact)
+    }
+}
 fn history(repo: &str, run: &str, attempt: u64) -> Result<Value> {
-    let prefix = format!("repos/{repo}/actions/");
-    let listing = api(&format!(
-        "{prefix}workflows/display-monitor.yml/runs?per_page=20"
-    ))?;
-    let mut runs = listing["workflow_runs"]
-        .as_array()
-        .ok_or("missing workflow history")?
-        .clone();
-    if attempt > 1 {
-        runs.insert(0, json!({"id":run.parse::<u64>()?,"run_attempt":attempt-1}));
-    }
-    for prior in runs {
-        let id = prior["id"].as_u64().ok_or("invalid history run")?;
-        let prior_attempt = prior["run_attempt"].as_u64().unwrap_or(1);
-        if (id.to_string() == run && prior_attempt >= attempt)
-            || matches!(
-                prior["status"].as_str(),
-                Some("queued" | "in_progress" | "pending" | "waiting" | "requested")
-            )
-        {
-            continue;
-        }
-        let assets = api(&format!("{prefix}runs/{id}/artifacts?per_page=100"))?;
-        let expected = format!("monitor-input-{id}-");
-        let entry = assets["artifacts"]
-            .as_array()
-            .ok_or("missing history artifact inventory")?
-            .iter()
-            .filter_map(|a| {
-                let n = a["name"]
-                    .as_str()?
-                    .strip_prefix(&expected)?
-                    .parse::<u64>()
-                    .ok()?;
-                (n <= prior_attempt).then_some((n, a))
-            })
-            .max_by_key(|(n, _)| *n);
-        let Some((_, entry)) = entry else {
-            let jobs = api(&format!("{prefix}runs/{id}/jobs?per_page=100"))?;
-            require(
-                !jobs["jobs"]
-                    .as_array()
-                    .ok_or("missing prior jobs")?
-                    .iter()
-                    .any(|j| {
-                        j["name"].as_str().is_some_and(|s| s.ends_with("/ repair"))
-                            && j["conclusion"] != "skipped"
-                    }),
-                "prior model reservation artifact missing",
-            )?;
-            continue;
-        };
-        require(entry["expired"] != true, "prior model reservation expired")?;
-        let old = observation(entry["id"].as_u64().ok_or("artifact id missing")?)?;
-        require(
-            old["repository"] == repo && old["schema"] == display_monitor::SCHEMA,
-            "foreign history",
-        )?;
-        require(
-            old.get("model_budget_error").is_none(),
-            "prior model budget needs reconciliation",
-        )?;
-        if let Some(budget) = old.get("model_budget") {
-            return Ok(budget.clone());
-        }
-        require(
-            old["state"] == "healthy",
-            "legacy anomaly has no trustworthy reservation",
-        )?;
-        return Ok(json!({"schema":"display-monitor-budget.v1","reservations":[]}));
-    }
-    Err("no complete reservation history".into())
+    display_monitor::history::load(&mut GitHubHistory, repo, run.parse()?, attempt, Utc::now())
 }
 fn output(name: &str, value: &str) -> Result<()> {
     if let Ok(path) = std::env::var("GITHUB_OUTPUT") {
@@ -289,10 +227,15 @@ fn run() -> Result<()> {
             )
         }) {
             Ok(result) => observed = result,
-            Err(_) => {
+            Err(error) => {
                 observed["model_allowed"] = false.into();
-                observed["model_budget_error"] =
-                    "prior reservation history unavailable; reconciliation required".into();
+                observed["model_budget_error"] = format!(
+                    "prior reservation history unavailable; reconciliation required: {error}"
+                )
+                .chars()
+                .take(300)
+                .collect::<String>()
+                .into();
             }
         }
     }

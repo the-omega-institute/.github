@@ -1,5 +1,6 @@
 //! Native public observation and bounded incident admission. No Python runtime.
 pub mod execution;
+pub mod history;
 use chrono::{DateTime, Duration, Utc};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -426,6 +427,9 @@ pub fn reserve(
     }
     observation["model_budget"] =
         json!({"schema":"display-monitor-budget.v1","reservations":reservations});
+    if let Some(reconciliation) = previous.and_then(|p| p.get("reconciliation")) {
+        observation["model_budget"]["reconciliation"] = reconciliation.clone();
+    }
     observation["model_allowed"] = allowed.into();
     observation["model_budget_reason"] = reason.into();
     observation["reservation_run_id"] = run.into();
