@@ -17,7 +17,7 @@ assumptions and exact proof scope, so others can inspect them and take the next 
 [Watch the films](https://github.com/the-omega-institute/trureturing-film)
 
 <!-- BEGIN AUTOMATIC RESEARCH -->
-<!-- source_commit=d89d310fc52b31f6be3359832a1ecf46c7c14159 release_digest=sha256:db92dee74403c3629896ba184f02bbf24305180490b987d00e559c436fbf9699 -->
+<!-- source_commit=d793c72a5cf02ce05e465a6ef93030182a217ad8 release_digest=sha256:72ea810d228a0aec66bf9855a517c2ced622084323156853b31a10c6142b471a -->
 
 ## Recent publications
 
@@ -25,6 +25,7 @@ assumptions and exact proof scope, so others can inspect them and take the next 
 - **2026-12** · [A nonlinear lower bound of concurrence induced by conical 2-designs](https://arxiv.org/abs/2612.06679)
 - **2026-11** · [Finite-time negativity freezing dynamics in $4 \\otimes 4$ quantum systems](https://arxiv.org/abs/2611.39402)
 - **2026-11** · [Inferring Entropy Production from Correlation Asymmetry](https://arxiv.org/abs/2611.38858)
+- **2026-11** · [A quartic cover of 37a1 and its regular S4-closure](https://www.sciencedirect.com/journal/journal-of-number-theory)
 - **2026-11** · [Subadditivity and the failure of strong subadditivity in the Nichols--Wootters family of entropies](https://arxiv.org/abs/2611.15431)
 - **2026-11** · [Meta-Nested Recurrences](https://arxiv.org/abs/2611.15815)
 - **2026-11** · [Counting formulas and refined generating functions for inversion-sequence Classes 152 and 207](https://arxiv.org/abs/2611.21657)
@@ -57,7 +58,7 @@ Hiai and Ruskai proposed three optimal bounds in their 2015 preprint. The questi
 
 This resolves the three metrics in Conjecture 6.3. A formula for every kernel in the broader metric class remains outside this result.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/d89d310fc52b31f6be3359832a1ecf46c7c14159/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/d793c72a5cf02ce05e465a6ef93030182a217ad8/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
 
 ### Erdős–Nicolas reciprocal divisor differences
 
@@ -65,7 +66,7 @@ We prove that for n &gt; 5040, we have Ĥ(n) &lt; τ(n).
 
 No restriction on the order of prime exponents, a divisor-count cutoff, or an unevaluated certificate proposition remains in the theorem's assumptions. The strengthened induction tracks the exceptional integers themselves.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/d89d310fc52b31f6be3359832a1ecf46c7c14159/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/d793c72a5cf02ce05e465a6ef93030182a217ad8/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
 
 ### Essentially Hermitian off-diagonal blocks
 
@@ -75,13 +76,13 @@ Bourin and Lee posed this question in 2021. It connects a norm inequality to the
 
 The result gives a structural implication for the operator norm. An algorithm producing violating completions and extensions to other norms remain open.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/d89d310fc52b31f6be3359832a1ecf46c7c14159/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/d793c72a5cf02ce05e465a6ef93030182a217ad8/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
 
 [Explore all results](https://www.trureturing.org/conjectures.html#results)
 
 ## Published research snapshot
 
-**2,787 resolution records** in the current verified release: **1,883 proved** and **904 refuted**. **23 publication records** in the public research catalog.
+**2,790 resolution records** in the current verified release: **1,886 proved** and **904 refuted**. **24 publication records** in the public research catalog.
 
 Each result links its exact statement, assumptions and proof source. Explore the [research library](https://www.trureturing.org/) to find a question to work on.
 
