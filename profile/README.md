@@ -17,7 +17,7 @@ assumptions and exact proof scope, so others can inspect them and take the next 
 [Watch the films](https://github.com/the-omega-institute/trureturing-film)
 
 <!-- BEGIN AUTOMATIC RESEARCH -->
-<!-- source_commit=de7840694eedd7000190fc15732c9bf11b7989db release_digest=sha256:92af8add4397e59ef843da4184f31f334fca519a6ad088aa71abbc5832cf343f -->
+<!-- source_commit=ad68f17dff9d0958a157d8488d4235ccbf98eaae release_digest=sha256:669a2acd59b1abe1f3d92fd17925f112192f30f213e29fb726b53661a4fa09bc -->
 
 ## Recent publications
 
@@ -59,7 +59,7 @@ Hiai and Ruskai proposed three optimal bounds in their 2015 preprint. The questi
 
 This resolves the three metrics in Conjecture 6.3. A formula for every kernel in the broader metric class remains outside this result.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/de7840694eedd7000190fc15732c9bf11b7989db/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/ad68f17dff9d0958a157d8488d4235ccbf98eaae/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
 
 ### Erdős–Nicolas reciprocal divisor differences
 
@@ -67,7 +67,7 @@ We prove that for n &gt; 5040, we have Ĥ(n) &lt; τ(n).
 
 No restriction on the order of prime exponents, a divisor-count cutoff, or an unevaluated certificate proposition remains in the theorem's assumptions. The strengthened induction tracks the exceptional integers themselves.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/de7840694eedd7000190fc15732c9bf11b7989db/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/ad68f17dff9d0958a157d8488d4235ccbf98eaae/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
 
 ### Essentially Hermitian off-diagonal blocks
 
@@ -77,13 +77,13 @@ Bourin and Lee posed this question in 2021. It connects a norm inequality to the
 
 The result gives a structural implication for the operator norm. An algorithm producing violating completions and extensions to other norms remain open.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/de7840694eedd7000190fc15732c9bf11b7989db/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/ad68f17dff9d0958a157d8488d4235ccbf98eaae/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
 
 [Explore all results](https://www.trureturing.org/conjectures.html#results)
 
 ## Published research snapshot
 
-**2,818 resolution records** in the current verified release: **1,906 proved** and **912 refuted**. **25 publication records** in the public research catalog.
+**2,824 resolution records** in the current verified release: **1,910 proved** and **914 refuted**. **25 publication records** in the public research catalog.
 
 Each result links its exact statement, assumptions and proof source. Explore the [research library](https://www.trureturing.org/) to find a question to work on.
 
