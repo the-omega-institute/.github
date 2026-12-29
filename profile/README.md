@@ -17,7 +17,7 @@ assumptions and exact proof scope, so others can inspect them and take the next 
 [Watch the films](https://github.com/the-omega-institute/trureturing-film)
 
 <!-- BEGIN AUTOMATIC RESEARCH -->
-<!-- source_commit=6d1d22ca2dd8214ff00b3115a449f32f067a04a5 release_digest=sha256:f8519943ed91fe1b5e57b124bd04d34c6ac25c99eefcc97d5eabbb510152d9e1 -->
+<!-- source_commit=bf935a4a471cfaed0a2a980ad476bde2bad065c4 release_digest=sha256:698befad17de83dab1a663da09176fc0eca8203357adba5c973df54494288dbc -->
 
 ## Recent publications
 
@@ -61,7 +61,7 @@ Hiai and Ruskai proposed three optimal bounds in their 2015 preprint. The questi
 
 This resolves the three metrics in Conjecture 6.3. A formula for every kernel in the broader metric class remains outside this result.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/6d1d22ca2dd8214ff00b3115a449f32f067a04a5/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/bf935a4a471cfaed0a2a980ad476bde2bad065c4/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
 
 ### Erdős–Nicolas reciprocal divisor differences
 
@@ -69,7 +69,7 @@ We prove that for n &gt; 5040, we have Ĥ(n) &lt; τ(n).
 
 No restriction on the order of prime exponents, a divisor-count cutoff, or an unevaluated certificate proposition remains in the theorem's assumptions. The strengthened induction tracks the exceptional integers themselves.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/6d1d22ca2dd8214ff00b3115a449f32f067a04a5/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/bf935a4a471cfaed0a2a980ad476bde2bad065c4/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
 
 ### Essentially Hermitian off-diagonal blocks
 
@@ -79,7 +79,7 @@ Bourin and Lee posed this question in 2021. It connects a norm inequality to the
 
 The result gives a structural implication for the operator norm. An algorithm producing violating completions and extensions to other norms remain open.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/6d1d22ca2dd8214ff00b3115a449f32f067a04a5/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/bf935a4a471cfaed0a2a980ad476bde2bad065c4/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
 
 [Explore all results](https://www.trureturing.org/conjectures.html#results)
 
