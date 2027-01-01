@@ -17,10 +17,12 @@ assumptions and exact proof scope, so others can inspect them and take the next 
 [Watch the films](https://github.com/the-omega-institute/trureturing-film)
 
 <!-- BEGIN AUTOMATIC RESEARCH -->
-<!-- source_commit=a80e893e7d2127d2ec86ac724d290dfcbf6758ce release_digest=sha256:e20900bb13f2b1217062b49ccb2c0c4e3f837189cb91129e920bb9748ec12689 -->
+<!-- source_commit=a53284bcfbe1796713bd87b116d5c4f85b72d1a4 release_digest=sha256:1c635d2d6f7cd917170bc118122993203ee2bc7a505bc6a51b149799505efd41 -->
 
 ## Recent publications
 
+- **2026-12** · [Many-Particle Collision Reduction and Integrability of Multispecies Long-Range Swap Models](https://arxiv.org/abs/2612.50859)
+- **2026-12** · [Binary trees minimising Matula numbers](https://arxiv.org/abs/2612.49738)
 - **2026-12** · [Entropy and covariance at a fixed action law in classical mechanics](https://arxiv.org/abs/2612.34816)
 - **2026-12** · [The first failure of Christoffel attainment for Lyndon-factor minima](https://arxiv.org/abs/2612.25283)
 - **2026-12** · [Two ordered formulas for higher antibrackets](https://arxiv.org/abs/2612.09962)
@@ -61,7 +63,7 @@ Hiai and Ruskai proposed three optimal bounds in their 2015 preprint. The questi
 
 This resolves the three metrics in Conjecture 6.3. A formula for every kernel in the broader metric class remains outside this result.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/a80e893e7d2127d2ec86ac724d290dfcbf6758ce/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-hiai-ruskai-2015-cq-contraction-coefficients) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/a53284bcfbe1796713bd87b116d5c4f85b72d1a4/D5/S3/Quantum/QuantumChannels/HiaiRuskaiRiemannianContraction.lean) · [Original question](https://doi.org/10.1063/1.4936215)
 
 ### Erdős–Nicolas reciprocal divisor differences
 
@@ -69,7 +71,7 @@ We prove that for n &gt; 5040, we have Ĥ(n) &lt; τ(n).
 
 No restriction on the order of prime exponents, a divisor-count cutoff, or an unevaluated certificate proposition remains in the theorem's assumptions. The strengthened induction tracks the exceptional integers themselves.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/a80e893e7d2127d2ec86ac724d290dfcbf6758ce/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-erdos-nicolas-1989-divisor-difference-sum) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/a53284bcfbe1796713bd87b116d5c4f85b72d1a4/D5/S3/Arith/Divisors/ErdosNicolas/Main.lean) · [Original question](https://oeis.org/A330076)
 
 ### Essentially Hermitian off-diagonal blocks
 
@@ -79,13 +81,13 @@ Bourin and Lee posed this question in 2021. It connects a norm inequality to the
 
 The result gives a structural implication for the operator norm. An algorithm producing violating completions and extensions to other norms remain open.
 
-[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/a80e893e7d2127d2ec86ac724d290dfcbf6758ce/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
+[Read the result](https://www.trureturing.org/conjectures.html#resolved-bourin-lee-2021-essentially-hermitian-block-norm) · [Lean source](https://github.com/the-omega-institute/trureturing/blob/a53284bcfbe1796713bd87b116d5c4f85b72d1a4/D5/S3/Quantum/BlockNorm/EssentiallyHermitian.lean) · [Original question](https://doi.org/10.1142/S0129167X22500094)
 
 [Explore all results](https://www.trureturing.org/conjectures.html#results)
 
 ## Published research snapshot
 
-**3,074 resolution records** in the current verified release: **2,078 proved** and **996 refuted**. **27 publication records** in the public research catalog.
+**3,074 resolution records** in the current verified release: **2,078 proved** and **996 refuted**. **29 publication records** in the public research catalog.
 
 Each result links its exact statement, assumptions and proof source. Explore the [research library](https://www.trureturing.org/) to find a question to work on.
 
